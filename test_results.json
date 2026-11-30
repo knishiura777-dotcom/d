@@ -1,0 +1,1884 @@
+{
+  "version": "0.6.6",
+  "environment": "Chromium set_content; storage test double; no live URL navigation",
+  "total": 468,
+  "passed": 468,
+  "failed": [],
+  "browser_errors": [],
+  "pdf_sha256": "a6e6c9d235762de8aa0cd739c2006ee70e23a35e28689a39f433e9346a895632",
+  "html_sha256": "3d074aa59f93140dd8de1a34f0057d6154ab905b063a781ed1fc775b44f9e40e",
+  "tests": [
+    {
+      "test": "6 chapters and 138 scenes",
+      "pass": true
+    },
+    {
+      "test": "36 page images and names",
+      "pass": true
+    },
+    {
+      "test": "all scene reference pages within chapter",
+      "pass": true
+    },
+    {
+      "test": "all workbook task pages within chapter",
+      "pass": true
+    },
+    {
+      "test": "embedded PDF identical",
+      "pass": true
+    },
+    {
+      "test": "stable filename and no old address",
+      "pass": true
+    },
+    {
+      "test": "meta version 0.6.6",
+      "pass": true
+    },
+    {
+      "test": "DOCX integrity",
+      "pass": true
+    },
+    {
+      "test": "DOCX all links updated",
+      "pass": true
+    },
+    {
+      "test": "DOCX QR image51.png",
+      "pass": true
+    },
+    {
+      "test": "DOCX QR image36.png",
+      "pass": true
+    },
+    {
+      "test": "DOCX support QR 1",
+      "pass": true
+    },
+    {
+      "test": "DOCX support QR 2",
+      "pass": true
+    },
+    {
+      "test": "DOCX support QR 3",
+      "pass": true
+    },
+    {
+      "test": "PDF 36 A4 pages",
+      "pass": true
+    },
+    {
+      "test": "p36 colophon and university submission confirmation",
+      "pass": true
+    },
+    {
+      "test": "p36 viewer label includes university submission field",
+      "pass": true
+    },
+    {
+      "test": "4 PDF app hyperlinks including clickable cover",
+      "pass": true
+    },
+    {
+      "test": "PDF QR page 1",
+      "pass": true
+    },
+    {
+      "test": "app image QR page 1",
+      "pass": true
+    },
+    {
+      "test": "PDF QR page 3",
+      "pass": true
+    },
+    {
+      "test": "app image QR page 3",
+      "pass": true
+    },
+    {
+      "test": "app page 1 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 2 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 3 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 4 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 5 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 6 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 7 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 8 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 9 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 10 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 11 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 12 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 13 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 14 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 15 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 16 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 17 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 18 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 19 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 20 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 21 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 22 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 23 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 24 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 25 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 26 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 27 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 28 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 29 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 30 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 31 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 32 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 33 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 34 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 35 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "app page 36 matches current PDF render (MAE < 2)",
+      "pass": true
+    },
+    {
+      "test": "home version labels",
+      "pass": true
+    },
+    {
+      "test": "6 chapter cards",
+      "pass": true
+    },
+    {
+      "test": "home workbook opens cover",
+      "pass": true
+    },
+    {
+      "test": "cover guide button opens p3",
+      "pass": true
+    },
+    {
+      "test": "home guide opens p3",
+      "pass": true
+    },
+    {
+      "test": "top workbook opens cover",
+      "pass": true
+    },
+    {
+      "test": "history displays 0.6.2–0.6.6",
+      "pass": true
+    },
+    {
+      "test": "history close and restore focus",
+      "pass": true
+    },
+    {
+      "test": "about no obsolete stamp requirement",
+      "pass": true
+    },
+    {
+      "test": "3 character cards",
+      "pass": true
+    },
+    {
+      "test": "start chapter",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 1 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 1 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 2 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 2 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 3 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 3 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 4 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 4 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 5 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 5 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 6 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 6 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 7 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 7 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 8 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 8 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 9 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 9 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 9 waits for answer",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 9 choice 1",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 9 choice 2",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 9 choice 3",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 9 choice 4",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 10 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 10 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 11 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 scene 11 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 complete",
+      "pass": true
+    },
+    {
+      "test": "chapter 1 task p5",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 1 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 1 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 2 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 2 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 3 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 3 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 4 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 4 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 5 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 5 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 6 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 6 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 7 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 7 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 8 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 8 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 9 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 9 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 10 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 10 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 11 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 11 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 12 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 12 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 13 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 13 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 14 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 14 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 15 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 15 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 16 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 16 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 16 waits for answer",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 16 choice 1",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 16 choice 2",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 16 choice 3",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 17 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 17 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 18 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 18 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 19 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 19 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 20 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 20 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 21 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 21 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 22 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 22 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 23 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 23 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 24 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 24 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 25 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 25 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 26 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 26 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 27 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 27 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 28 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 28 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 29 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 scene 29 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 complete",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 task p9",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 task p10",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 task p11",
+      "pass": true
+    },
+    {
+      "test": "chapter 2 task p12",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 1 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 1 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 2 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 2 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 3 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 3 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 4 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 4 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 5 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 5 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 6 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 6 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 7 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 7 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 8 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 8 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 9 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 9 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 10 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 10 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 11 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 11 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 12 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 12 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 13 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 13 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 14 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 14 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 15 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 15 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 16 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 16 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 17 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 17 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 18 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 18 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 19 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 19 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 20 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 20 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 21 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 21 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 22 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 22 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 23 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 23 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 24 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 24 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 25 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 25 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 26 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 26 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 27 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 27 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 28 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 28 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 28 waits for answer",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 28 choice 1",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 28 choice 2",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 28 choice 3",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 29 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 scene 29 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 complete",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 task p17",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 task p18",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 task p19",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 task p20",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 task p21",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 task p22",
+      "pass": true
+    },
+    {
+      "test": "chapter 3 task p23",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 1 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 1 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 2 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 2 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 3 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 3 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 4 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 4 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 5 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 5 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 6 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 6 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 7 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 7 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 8 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 8 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 9 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 9 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 10 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 10 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 11 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 11 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 12 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 12 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 13 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 13 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 14 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 14 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 14 waits for answer",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 14 choice 1",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 14 choice 2",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 14 choice 3",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 15 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 scene 15 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 complete",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 task p25",
+      "pass": true
+    },
+    {
+      "test": "chapter 4 task p26",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 1 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 1 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 2 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 2 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 3 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 3 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 4 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 4 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 5 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 5 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 6 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 6 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 7 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 7 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 8 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 8 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 9 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 9 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 10 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 10 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 11 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 11 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 12 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 12 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 13 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 13 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 14 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 14 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 15 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 15 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 16 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 16 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 17 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 17 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 18 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 18 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 19 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 19 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 20 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 20 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 21 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 21 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 22 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 22 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 22 waits for answer",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 22 choice 1",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 22 choice 2",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 22 choice 3",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 23 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 scene 23 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 complete",
+      "pass": true
+    },
+    {
+      "test": "chapter 5 task p29",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 1 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 1 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 2 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 2 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 3 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 3 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 4 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 4 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 5 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 5 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 6 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 6 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 7 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 7 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 8 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 8 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 9 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 9 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 10 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 10 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 11 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 11 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 12 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 12 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 13 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 13 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 14 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 14 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 15 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 15 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 16 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 16 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 17 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 17 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 18 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 18 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 19 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 19 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 20 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 20 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 21 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 21 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 22 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 22 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 23 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 23 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 24 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 24 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 25 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 25 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 26 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 26 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 27 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 27 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 28 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 28 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 28 waits for answer",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 28 choice 1",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 28 choice 2",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 28 choice 3",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 28 choice 4",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 29 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 29 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 30 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 30 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 31 text and quotation",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 scene 31 source page",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 complete",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 task p32",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 task p33",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 task p34",
+      "pass": true
+    },
+    {
+      "test": "chapter 6 task p35",
+      "pass": true
+    },
+    {
+      "test": "all chapters complete",
+      "pass": true
+    },
+    {
+      "test": "first page previous disabled",
+      "pass": true
+    },
+    {
+      "test": "viewer page 1",
+      "pass": true
+    },
+    {
+      "test": "viewer page 2",
+      "pass": true
+    },
+    {
+      "test": "viewer page 3",
+      "pass": true
+    },
+    {
+      "test": "viewer page 4",
+      "pass": true
+    },
+    {
+      "test": "viewer page 5",
+      "pass": true
+    },
+    {
+      "test": "viewer page 6",
+      "pass": true
+    },
+    {
+      "test": "viewer page 7",
+      "pass": true
+    },
+    {
+      "test": "viewer page 8",
+      "pass": true
+    },
+    {
+      "test": "viewer page 9",
+      "pass": true
+    },
+    {
+      "test": "viewer page 10",
+      "pass": true
+    },
+    {
+      "test": "viewer page 11",
+      "pass": true
+    },
+    {
+      "test": "viewer page 12",
+      "pass": true
+    },
+    {
+      "test": "viewer page 13",
+      "pass": true
+    },
+    {
+      "test": "viewer page 14",
+      "pass": true
+    },
+    {
+      "test": "viewer page 15",
+      "pass": true
+    },
+    {
+      "test": "viewer page 16",
+      "pass": true
+    },
+    {
+      "test": "viewer page 17",
+      "pass": true
+    },
+    {
+      "test": "viewer page 18",
+      "pass": true
+    },
+    {
+      "test": "viewer page 19",
+      "pass": true
+    },
+    {
+      "test": "viewer page 20",
+      "pass": true
+    },
+    {
+      "test": "viewer page 21",
+      "pass": true
+    },
+    {
+      "test": "viewer page 22",
+      "pass": true
+    },
+    {
+      "test": "viewer page 23",
+      "pass": true
+    },
+    {
+      "test": "viewer page 24",
+      "pass": true
+    },
+    {
+      "test": "viewer page 25",
+      "pass": true
+    },
+    {
+      "test": "viewer page 26",
+      "pass": true
+    },
+    {
+      "test": "viewer page 27",
+      "pass": true
+    },
+    {
+      "test": "viewer page 28",
+      "pass": true
+    },
+    {
+      "test": "viewer page 29",
+      "pass": true
+    },
+    {
+      "test": "viewer page 30",
+      "pass": true
+    },
+    {
+      "test": "viewer page 31",
+      "pass": true
+    },
+    {
+      "test": "viewer page 32",
+      "pass": true
+    },
+    {
+      "test": "viewer page 33",
+      "pass": true
+    },
+    {
+      "test": "viewer page 34",
+      "pass": true
+    },
+    {
+      "test": "viewer page 35",
+      "pass": true
+    },
+    {
+      "test": "viewer page 36",
+      "pass": true
+    },
+    {
+      "test": "last page title and next disabled",
+      "pass": true
+    },
+    {
+      "test": "previous page focus",
+      "pass": true
+    },
+    {
+      "test": "next page boundary focus",
+      "pass": true
+    },
+    {
+      "test": "zoom on",
+      "pass": true
+    },
+    {
+      "test": "zoom off",
+      "pass": true
+    },
+    {
+      "test": "actual browser PDF download identical",
+      "pass": true
+    },
+    {
+      "test": "font toggle",
+      "pass": true
+    },
+    {
+      "test": "progress and font written to storage",
+      "pass": true
+    },
+    {
+      "test": "cancel reset",
+      "pass": true
+    },
+    {
+      "test": "confirmed reset",
+      "pass": true
+    },
+    {
+      "test": "storage test fixture written",
+      "pass": true
+    },
+    {
+      "test": "section deep link",
+      "pass": true
+    },
+    {
+      "test": "page deep link",
+      "pass": true
+    },
+    {
+      "test": "320px home no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "320px cast no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "320px scene no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "320px history no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "320px book no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "390px home no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "390px cast no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "390px scene no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "390px history no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "390px book no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "768px home no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "768px cast no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "768px scene no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "768px history no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "768px book no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "1280px home no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "1280px cast no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "1280px scene no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "1280px history no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "1280px book no horizontal document overflow",
+      "pass": true
+    },
+    {
+      "test": "no browser JS errors",
+      "pass": true
+    }
+  ]
+}

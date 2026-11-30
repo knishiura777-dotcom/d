@@ -1,5 +1,17 @@
 [
   {
+    "path": "workbook_adventure.html",
+    "url": "workbook_adventure.html",
+    "collection": "general",
+    "title": "子どもの未来を育む物語 | 入学前学習アドベンチャー",
+    "category": "デザイン・ツール",
+    "description": "ブラウザで体験するWebアプリ。",
+    "version": "Ver.0.6.6",
+    "art": "orbit",
+    "updated": "",
+    "qrData": ""
+  },
+  {
     "path": "workbook_adventure_v0.4_personas.html",
     "url": "workbook_adventure_v0.4_personas.html",
     "collection": "general",
