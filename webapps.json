@@ -1,5 +1,17 @@
 [
   {
+    "path": "adventure.html",
+    "url": "adventure.html",
+    "collection": "general",
+    "title": "時間を味方につける生き方｜読書ノート",
+    "category": "デザイン・ツール",
+    "description": "ブラウザで体験するWebアプリ。",
+    "version": "",
+    "art": "orbit",
+    "updated": "",
+    "qrData": ""
+  },
+  {
     "path": "workbook_adventure.html",
     "url": "workbook_adventure.html",
     "collection": "general",
