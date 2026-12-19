@@ -1,0 +1,87 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>こころマップ｜利用統計</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#304666,#080f21) fixed;color:#fffbef;font:16px/1.8 system-ui;margin:0}main{max-width:900px;margin:6vh auto;padding:20px}h1{font-family:serif;margin:0}small,summary,strong{color:#ffda91}section,details{background:#101c36;border:1px solid #ffffff26;border-radius:20px;padding:20px;margin:18px 0}button,input{font:inherit;border:1px solid #ffffff40;border-radius:12px;background:#233353;color:inherit;padding:9px 14px;margin:5px 4px 5px 0;max-width:100%}button,summary{cursor:pointer}button:disabled{opacity:.5}#login,#csv{background:#ffdb92;color:#101c36}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px;border-bottom:1px solid #ffffff25}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;max-height:420px}p{overflow-wrap:anywhere}
+</style><main><small>KOKORO MAP　 /　 Ver.1.1</small><h1>こころマップ｜利用統計</h1>
+<section><p id="msg" role="status">接続を準備しています…</p><button id="login" disabled>Google でログイン</button><button id="retry" hidden>集計を再試行</button><button id="logout" hidden>ログアウト</button></section>
+<section id="panel" hidden><small>全期間　／　全バージョン</small><h2>物語ごとの利用回数</h2><div class="scroll"><table><thead><tr><th>物語</th><th>開始</th><th>完了</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p>開始・完了はそれぞれのイベント件数です。同じ人の複数回の利用も含みます。</p><button id="refresh">集計を更新・明細をリセット</button>
+<h2>利用明細とCSV</h2><p>必要な件数だけ取得できます。表には最新20件を表示し、CSVには取得済みの全件を収録します。全件保存する場合は末尾まで追加取得してください。CSVの日時はUTCです。</p>
+<button id="latest">最新20件を取得</button><button id="next" disabled>次の20件を追加</button><button id="batch">最大500件を取得・追加</button><button id="csv" disabled>取得済みをCSV保存</button><p role="status" id="note"></p><div class="scroll"><table><thead><tr><th>日時（日本時間）</th><th>イベント</th><th>物語</th><th>版</th></tr></thead><tbody id="recent"></tbody></table></div></section>
+</main><script>
+async function connect(){
+ if(location.origin!=='https://knishiura777-dotcom.github.io')throw Error('公開先を確認してください')
+ const response=await fetch('./public-config.json',{cache:'no-store',redirect:'error'})
+ const {siteKey,...config}=await response.json()
+ if(!siteKey||siteKey.startsWith('RECAPTCHA_')||!config.apiKey?.startsWith('AIza')||config.appId!=='1:370396285938:web:4cbfee75a3cc7a27cdb96b')throw Error('接続設定が必要です')
+ if(config.projectId!=='kokoro-map'||!config.apiKey||!config.appId)throw Error('公開設定を確認してください')
+ const [F,A,D]=await Promise.all(['app','auth','firestore'].map(x=>import('https://www.gstatic.com/firebasejs/10.14.1/firebase-'+x+'.js')))
+ const instance=F.initializeApp({...config,authDomain:'kokoro-map.firebaseapp.com'},'admin')
+ const C=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js')
+ const check=C.initializeAppCheck(instance,{provider:new C.ReCaptchaEnterpriseProvider(siteKey),isTokenAutoRefreshEnabled:true})
+ await C.getToken(check,false)
+ const auth=A.initializeAuth(instance,{persistence:A.inMemoryPersistence,popupRedirectResolver:A.browserPopupRedirectResolver})
+ return {A,D,auth,db:D.getFirestore(instance)}
+}
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t
+let client,rows=[],epoch=0
+function download(name,data,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+const titles={school:'放課後の学園祭',island:'無人島の夏',stars:'星空の観測会'}
+function clearRows(){rows=[];$('panel').hidden=true;$('totals').replaceChildren();$('recent').replaceChildren();$('note').textContent='';cursor=null;busy(false);$('next').disabled=true;$('csv').disabled=true}
+let cursor=null
+function busy(v){for(const id of ['refresh','latest','next','csv','batch'])$(id).disabled=v}
+function row(id,values){const tr=$(id).insertRow();for(const v of values)tr.insertCell().textContent=v}
+async function read(){
+ const n=++epoch,{auth,D,db}=client,u=auth.currentUser
+ clearRows();say('管理者権限を確認しています…')
+ try{
+ if(!u||u.isAnonymous||!(await D.getDocFromServer(D.doc(db,'admins',u.uid))).exists())throw Error('管理者登録をご確認ください。')
+ if(n!==epoch)return
+ say('物語ごとに件数を集計しています…')
+ const ref=D.collection(db,'usageEvents')
+ const counts=await Promise.all(Object.keys(titles).flatMap(k=>['start','complete'].map(async e=>
+ (await D.getCountFromServer(D.query(ref,D.where('story','==',k),D.where('event','==',e)))).data().count)))
+ if(n!==epoch)return
+ Object.values(titles).forEach((v,i)=>row('totals',[v,counts[i*2],counts[i*2+1]]))
+ row('totals',['合計',counts[0]+counts[2]+counts[4],counts[1]+counts[3]+counts[5]])
+ $('panel').hidden=false;say('管理者　'+u.email+'　／　集計時刻 '+new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間）')
+ }catch(e){if(n===epoch){say('集計できません。管理者UID・権限・接続をご確認ください。 '+(e.code||e.message));$('retry').hidden=false}}
+}
+$('retry').onclick=()=>{$('retry').hidden=true;read()}
+async function details(size,append){
+ const {D,db}=client,n=epoch
+ if($('panel').hidden||append&&!cursor)return
+ busy(true);$('note').textContent='読み込み中…'
+ try{
+ const terms=[D.orderBy('createdAt','desc')]
+ if(append)terms.push(D.startAfter(cursor))
+ const snap=await D.getDocsFromServer(D.query(D.collection(db,'usageEvents'),...terms,D.limit(size)))
+ if(n!==epoch)return
+ if(!append){rows=[];$('recent').replaceChildren()}
+ for(const doc of snap.docs){
+ const {event:e,story:s,version:v,createdAt}=doc.data(),t=createdAt?.toDate?.().toISOString()||''
+ rows.push([String(e),String(s),String(v),t])
+ if(rows.length<=20)row('recent',[t?new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'—',e==='start'?'開始':e==='complete'?'完了':e,titles[s]||s,v])
+ }
+ cursor=snap.docs.length===size?snap.docs.at(-1):null
+ $('note').textContent='取得済み '+rows.length+' 件。'+(cursor?'続きは追加取得できます。':'末尾まで取得しました。')
+ }catch(e){if(n===epoch)$('note').textContent='取得できませんでした。 '+(e.code||'通信をご確認ください。')}
+ finally{if(n===epoch){busy(false);$('next').disabled=!cursor;$('csv').disabled=!rows.length;$('latest').disabled=rows.length>0;$('batch').disabled=rows.length>0&&!cursor}}
+}
+$('latest').onclick=()=>details(20,false)
+$('next').onclick=()=>details(20,true)
+$('batch').onclick=()=>{if(confirm('最大500件を追加で読み取ります。無料枠を消費します。続けますか？'))details(500,!!cursor)}
+$('csv').onclick=()=>{
+ const quote=x=>'"'+(/^[\s\u0000-\u001f]*[=+@-]/.test(x)?"'":"")+x.replaceAll('"','""')+'"'
+ download('kokoro-usage.csv','\ufeff'+[['event','story','version','createdAt'],...rows].map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+$('refresh').onclick=read
+$('logout').onclick=async()=>{epoch++;clearRows();$('retry').hidden=true;await client.A.signOut(client.auth);location.reload()}
+$('login').onclick=async()=>{
+ const {A,auth}=client;$('login').disabled=true
+ try{await A.signInWithPopup(auth,new A.GoogleAuthProvider());$('login').hidden=true;$('logout').hidden=false;await read()}
+ catch(e){say('ログインできません。公開先の承認済みドメインとポップアップ設定を確認してください。 '+e.code);$('login').disabled=false}
+}
+connect().then(c=>{client=c;$('login').disabled=false;say('管理者の Google アカウントでログインしてください。')}).catch(e=>{say('Firebase に接続できません。通信環境と公開設定をご確認ください。')})
+</script></html>

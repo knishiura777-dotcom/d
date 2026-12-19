@@ -31,20 +31,133 @@ const q=`最初の案はどう練る？|仲間と話しながら形にする|自
 振り返りのきっかけは？|みんなで感想を話す|まず一人で思い返す
 記録の中心にしたいのは？|実際の出来事や様子|そこから気づいた意味や可能性
 次回の改善案を選ぶなら？|共通の評価項目で比べる|一人ずつの感想を重視する
-次の集まりは？|今日のうちに日程を決める|候補を残して後日決める`.split('\n').map(x=>x.split('|'))
+次の集まりは？|今日のうちに日程を決める|候補を残して後日決める
+まだぼんやりした考えをどうする？|仲間に話して反応を聞く|頭の中で言葉を探す
+初めての場所で何に目が向く？|周りの色や形|ここでできそうなこと
+場所を譲るか迷ったら？|場所の使い方の約束を確かめる|相手がそこを使いたい理由を聞く
+作業のゴールはいつ決める？|取りかかる前に決める|試しながら決める
+仲間から相談された。返事を考えるなら？|質問を交わしながら考える|少し時間をもらって考える
+説明を聞いて覚えやすいのは？|実際にあった例|いくつかの例に共通する考え方
+遅れてきた仲間の参加方法は？|事前に決めた手順に沿う|遅れた事情を聞いて考える
+休憩を入れるなら？|最初に時間を決める|様子を見て声をかける
+仲間の提案が気になったら？|その場で意見を交わす|手元でじっくり検討する
+一枚の写真から読み取るのは？|写っている人の表情や配置|写る前後にありそうな出来事
+希望者が多い役はどう決める？|同じ方法で抽選する|希望する理由を聞いて決める
+持ち物を選ぶときは？|早めに一覧を作って決める|直前の状況に合わせて選ぶ
+違う意見に出会ったら？|話し合って自分の考えを探る|一度持ち帰って考え直す
+耳を澄ますと気になるのは？|音の強さや重なり|音から浮かぶ情景
+道具を分けるなら？|人数に応じて均等に分ける|各自の使い道を聞いて分ける
+候補が三つある。どう進める？|一つに絞ってから動く|試せる間は候補を残す
+名前を考えるなら？|みんなで言葉を出し合う|自分で候補を書き並べる
+誰かの話で印象に残るのは？|その人が使った言葉|言葉の奥にあるメッセージ
+案を一つ推薦するなら？|みんなで決めた条件を重視する|提案した人の思いを重視する
+次の役割を決めるなら？|今のうちに担当を決める|必要になった時に決める
+考えが行き詰まったら？|誰かと話して糸口を探す|一人になって考えを巡らす
+メモを取るなら何を残す？|数や順序などの詳細|出来事どうしのつながり
+手伝いに行く順番は？|依頼が届いた順にする|それぞれの困り具合で決める
+予定が変わったら？|すぐ新しい予定を組む|しばらく流れを見守る
+伝えたいことをまとめるなら？|誰かに聞いてもらいながら練る|自分で何度か書き直す
+初めて見る道具で気になるのは？|部品の形や動き|別の場面での使い道
+作業の負担をそろえるなら？|一人あたりの時間をそろえる|一人ずつ得意なことに合わせる
+相談の終わり方は？|次にすることを決めて終える|選択肢を残して終える
+迷いの理由を探るには？|仲間に聞いてもらう|自分に問いかけてみる
+目印を伝えるなら？|色や大きさで説明する|何に似ているかで説明する
+交代の希望が出たら？|交代の取り決めをもとに考える|本人の都合をもとに考える
+やりたいことが増えたら？|優先順位をすぐ決める|どれができそうか様子を見る
+新しいやり方を考えるなら？|仲間と案をつなげる|一人でいくつか試してみる
+周りの変化で気になるのは？|さっきと違うところ|何かが始まりそうな気配
+意見を紹介する時間が短い。どう分ける？|一人何秒と決める|話したい内容に合わせる
+集まる場所を決めるなら？|早めに一か所に決める|直前まで候補を持っておく
+ふと疑問が浮かんだら？|隣の人と一緒に考える|自分なりの答えを探す
+絵で伝えたいのは？|見たままの細かな様子|その場から受けたイメージ
+助っ人を選ぶ決め手は？|作業に必要な条件|その人が挑戦したいこと
+自由に動ける時間ができたら？|使い道を決めて動く|動きながら使い道を探す
+二つの考えを結びつけるには？|仲間と意見を重ねる|一人で図にしてみる
+手がかりを二つ見つけた。気になるのは？|それぞれの特徴|二つを結ぶ法則
+参加の締切を延ばすか迷ったら？|全員に知らせた条件を重く見る|間に合わない人の事情を重く見る
+試したい方法がある。いつ採用する？|方針を決めてから試す|試してから方針を決める
+自分の意見を確かめるには？|仲間と話してみる|一人で理由を書いてみる
+場所を覚えるときの手がかりは？|通ってきた道の目印|頭に浮かべた全体の構図
+使える場所が限られていたら？|各組に同じ広さを割り当てる|各組の活動に応じて広さを変える
+一緒に動く組み合わせは？|最初に組を決めておく|場面ごとに組み替える
+思いつきを深めたいときは？|会話の中で別の見方を探す|静かに想像を膨らませる
+仲間に伝えたい発見は？|観察して確かめたこと|そこから予想したこと
+追加の時間を分けるなら？|全員に同じ長さを足す|各自の進み具合に応じて足す
+途中で別の道が見えたら？|ここで進む道を決める|もう少し見てから選ぶ
+気づきを言葉にするなら？|聞き手とのやり取りで言葉を探す|心の中で言い方を試す
+目の前の風景を言葉にするなら？|光や色を細かく描く|何かにたとえて描く
+お願いを引き受ける目安は？|ほかの人にも同じ対応ができるか|その人にとってどれほど必要か
+相談する内容は？|先に話題を絞っておく|話の流れから選ぶ
+自分が大切にしたいことを探すには？|互いに質問し合う|自分の気持ちを書き留める
+話に見出しをつけるなら？|何が起きたかがわかる題|そこに込めた意味が伝わる題
+成果を認めるときの手がかりは？|共通の目標にどれだけ届いたか|その人なりに何が変わったか
+複数の作業を進めるなら？|先に配分を決める|その都度配分を変える
+仲間に案を見せるのは？|一緒に考え始めたいとき|自分の考えがまとまったとき
+似た場面を思い出すきっかけは？|同じ音や匂い|似た展開やテーマ
+仲間に声をかける順番は？|決めておいた順番に沿う|一人ずつの様子に合わせる
+新しい案を募集するなら？|いつまで集めるか先に決める|集まり具合で締め切る
+説明の筋道を組み立てるには？|仲間に話しながら整える|自分で要点を並べ替える
+誰かに教わるなら何から聞きたい？|実際の手順|その方法が成り立つ仕組み
+例外を認めるか考えるときは？|ほかの場面にも使える理由を探す|今回だけの事情に目を向ける
+記録の形式を選ぶなら？|書き始める前に決める|書きながら合う形を探す
+別の見方を探したいときは？|誰かと問いを投げ合う|頭の中で立場を入れ替える
+残しておきたい一言は？|その場で実際に聞いた言葉|そこから生まれた自分の解釈
+仲間の提案を検討するときは？|どの案にも同じ問いを当てる|提案の背景に合わせて問いを変える
+次の一歩を選ぶなら？|今の段階で決めておく|動き出すときに決める`.split('\n').map(x=>x.split('|'))
 const axis=[['思考の形成','対話','一人で整理','リン','話しているうちに考えが浮かぶ？　それとも、一度書いてから話しやすくなる？　相手によって変わるかも。'],['情報の表象','具体的な情報','意味や可能性','ルミナ','同じ空を見ても、星の位置を覚える人も、星を結んで物語を想像する人もいるよ。'],['判断基準の適用','共通の基準','個別の事情','レオ','順番を守ることも、事情を聞いて順番を譲ることも、公平さを考える手がかりになるよ。'],['行動の調整','早く決める','余地を残す','フィン','予定を決めるタイミングに注目しよう。時間に余裕があったら、選び方は変わるかな？']]
 const names='FINN MIMOSA LUMINA NOA LEO RIN LIRA SOL TOMA IRIS KAI NICO MIO SERA REN YURA'.split(' '),order=[4,8,7,9,5,0,6,12,10,14,11,1,13,2,3,15],roles='仲間を導く開拓者 花咲く観察者 星を読む探究者 静かな相談役 頼れる進行役 未来の案内人 思いを束ねる奏者 場を整える太陽 即興の発明家 風をつかむ演出家 時を刻む作戦家 気配りの職人 自由な表現者 未来の設計者 一瞬を捉える記録者 心を旅する詩人'.split(' ')
 let s=0,a=[],historyMap={},art,guide,pics
 const btn=(t,f,k='')=>'<button class="'+k+'" onclick="'+f+'">'+t+'</button>',render=x=>{app.innerHTML=x;scrollTo(0,0)},box=x=>render('<section>'+x+'</section>')
-function intro(i){s=i;render('<div class="cover"><img alt="" style="height:77%;object-position:center '+(i?'center':'top')+'" src="'+art[i]+'">'+(i?'<span class="brand">こころマップ</span>':'')+'<div><small>―　STORY 0'+(i+1)+'　―</small><h1>'+stories[i]+'</h1><p>「'+quotes[i]+'」</p>'+btn('物語を始める　→','a=[];quiz()','gold')+btn('物語を選び直す','menu()','light')+'</div></div>')}
-function menu(){box('<small>KOKORO MAP　/　01</small><h1>今日は、どの物語へ？</h1><p>全24問・約5分。今の自分に近い選択を重ねて、16人の中から相棒を見つけよう。</p>'+stories.map((x,i)=>btn('<img class="thumb" src="'+art[i]+'"><span><small>STORY 0'+(i+1)+(historyMap[i]?'　読了':'')+'</small><br>'+x+'</span>','intro('+i+')','story')).join('')+'<p>遊びながら心理テストの仕組みを学ぶ教材です。回答は送信されず、画面を再読み込みすると記録が消えます。</p>')}
+async function connect(){
+ if(location.origin!=='https://knishiura777-dotcom.github.io')throw Error('公開先を確認してください')
+ const response=await fetch('./public-config.json',{cache:'no-store',redirect:'error'})
+ const {siteKey,...config}=await response.json()
+ if(!siteKey||siteKey.startsWith('RECAPTCHA_')||!config.apiKey?.startsWith('AIza')||config.appId!=='1:370396285938:web:4cbfee75a3cc7a27cdb96b')throw Error('接続設定が必要です')
+ if(config.projectId!=='kokoro-map'||!config.apiKey||!config.appId)throw Error('公開設定を確認してください')
+ const [F,A,D]=await Promise.all(['app','auth','firestore'].map(x=>import('https://www.gstatic.com/firebasejs/10.14.1/firebase-'+x+'.js')))
+ const instance=F.initializeApp({...config,authDomain:'kokoro-map.firebaseapp.com'},'player')
+ const C=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js')
+ const check=C.initializeAppCheck(instance,{provider:new C.ReCaptchaEnterpriseProvider(siteKey),isTokenAutoRefreshEnabled:true})
+ await C.getToken(check,false)
+ const auth=A.initializeAuth(instance,{persistence:A.inMemoryPersistence,popupRedirectResolver:A.browserPopupRedirectResolver})
+ return {A,D,auth,db:D.getFirestore(instance)}
+}
+function mix(arr){
+ let b=arr.slice()
+ for(let i=b.length-1;i>0;i--){let k=Math.floor(Math.random()*(i+1));[b[i],b[k]]=[b[k],b[i]]}
+ return b
+}
+let deck=[],finished=false,connection
+function draw(){
+ const dims=mix([0,1,2,3]), shifts=mix([0,1,2,3,...mix([0,1,2,3]).slice(0,2)])
+ const pools=dims.map((_,d)=>{
+ const bank=q.filter((_,i)=>i%4===d)
+ const fixed=[bank[2],bank[3]],random=mix(bank.filter((_,i)=>i!==2&&i!==3)).slice(0,4)
+ const flips=mix([0,0,0,1,1,1])
+ return [0,1].flatMap(i=>mix([fixed[i],...random.slice(i*2,i*2+2)])).map((r,i)=>({r,d,flip:flips[i]}))
+ })
+ return shifts.flatMap((k,j)=>dims.map((_,i)=>pools[dims[(i+k)%4]][j]))
+}
+let stats='未接続'
+async function record(event,story){
+ try{
+ stats='接続中'
+ connection??=connect().then(async c=>{await c.A.signInAnonymously(c.auth);return c})
+ const {D,db}=await connection
+ await D.addDoc(D.collection(db,'usageEvents'),{event,story:['school','island','stars'][story],version:'1.1',createdAt:D.serverTimestamp()})
+ stats='保存済み'
+ }catch(e){connection=null;stats='接続または保存に失敗';console.warn('利用統計',e.code||e.message)}
+}
+function begin(){deck=draw();a=[];finished=false;record('start',s);quiz()}
+function intro(i){s=i;render('<div class="cover"><img alt="" style="height:77%;object-position:center '+(i?'center':'top')+'" src="'+art[i]+'">'+(i?'<span class="brand">こころマップ</span>':'')+'<div><small>Ver.1.1　／　STORY 0'+(i+1)+'　―</small><h1>'+stories[i]+'</h1><p>「'+quotes[i]+'」</p>'+btn('物語を始める　→','begin()','gold')+btn('物語を選び直す','menu()','light')+'</div></div>')}
+function menu(){box('<small>KOKORO MAP　/　Ver.1.1</small><h1>今日は、どの物語へ？</h1><p>全24問・約5分。今の自分に近い選択を重ねて、16人の中から相棒を見つけよう。</p>'+stories.map((x,i)=>btn('<img class="thumb" src="'+art[i]+'"><span><small>STORY 0'+(i+1)+(historyMap[i]?'　読了':'')+'</small><br>'+x+'</span>','intro('+i+')','story')).join('')+'<p>遊びながら心理テストの仕組みを学ぶ教材です。回答と結果は送信せず、再読み込みで消えます。利用統計には開始・完了、物語、版、日時のみを記録します。</p><details><summary>更新履歴・利用統計</summary>Ver.1.1　96問から共通8問と抽選16問を出題。問題順と選択肢の位置を調整し、利用統計を追加。<br>Ver.1.0　3つの物語と16人の相棒、結果カードを収録。<br>直近の統計通信　'+stats+'</details>')}
 function quiz(){let n=a.length;if(n===24)return result()
-let j=n>>2,r=q[n],flip=(j+n%4)%2
+let j=n>>2,{r,flip}=deck[n]
 box('<div class="line"><small>'+stories[s]+'</small><span>'+(n+1)+' / 24</span></div><progress max="24" value="'+(n+1)+'"></progress><img class="scene" alt="" src="'+(s?pics[[[],[0,1,14,6,7,10],[2,15,2,15,2,15]][s][j]]:art[0])+'"><p>'+plot[s][j]+'</p><h2>'+r[0]+'</h2>'+[0,1].map(v=>btn('<b>'+'AB'[v]+'</b>'+r[1+(v^flip)],'a.push('+(v^flip)+');quiz()','choice')).join('')+btn('← 戻る',n?'a.pop();quiz()':'intro(s)','light')+'<small>正解はありません。今の場面で近い方を選んでください。</small>')}
 function result(){
-let v=axis.map((_,i)=>a.filter((x,j)=>j%4===i&&!x).length),ties=v.includes(3),id=order[v.reduce((m,x,i)=>2*m+(x===3?a[i]:+(x<3)),0)]
-historyMap[s]=v
-box('<small>EPILOGUE　/　'+stories[s]+'</small><p>'+plot[s][6]+'</p><canvas width="1080" height="1350"></canvas>'+btn('結果カードを画像で保存','save()','gold')+'<h2>4人と読み解く、今回の選択</h2><p>数字は各6問の選択回数です。'+(ties?'同数の軸は半々です。相棒を選ぶときだけ、その軸の最初の回答を使いました。':'')+'</p>'+axis.map(([title,l,r,name,tip],i)=>'<small>0'+(i+1)+'　'+title+'</small><div class="line"><span>'+l+'　'+v[i]+'</span><span>'+(6-v[i])+'　'+r+'</span></div><div class="bar"><div style="width:'+v[i]*100/6+'%"></div></div><div class="guide"><img alt="" src="'+guide[i]+'"><div><b>'+name+'</b><br>'+tip+'</div></div>').join('')+(Object.keys(historyMap).length>1?'<h2>物語を比べる</h2><p>対話・具体的な情報・共通の基準・早く決める、の順で各6問中の回数を表示します。</p>'+Object.entries(historyMap).map(([k,z])=>'<div class="line">'+stories[k]+'<b>'+z.join(' ／ ')+'</b></div>').join('')+'<p>変わった選択はどれ？　物語の違いや、前の質問を覚えていたことも考えてみよう。</p>':'')+'<details><summary>16人の相棒はどう決まる？</summary>4つの軸で多く選んだ側を組み合わせると、2×2×2×2で16通り。同数ならその軸の最初の選択を使います。1問の違いで相棒が変わることもあります。設問と配役は教育用の試案で、信頼性・妥当性は未検証です。公式MBTIや医療診断には該当しません。</details>'+btn('別の物語で試す','menu()','gold')+btn('最後の回答を見直す','a.pop();quiz()','light')+btn('今回の記録をすべて消す','historyMap={};a=[];menu()','light'))
+let v=axis.map((_,i)=>a.filter((x,j)=>deck[j].d===i&&!x).length),ties=v.includes(3),id=order[v.reduce((m,x,i)=>2*m+(x===3?a[deck.findIndex(t=>t.d===i)]:+(x<3)),0)]
+if(!finished){finished=true;record('complete',s)};historyMap[s]=v
+box('<small>EPILOGUE　/　'+stories[s]+'</small><p>'+plot[s][6]+'</p><canvas width="1080" height="1350"></canvas>'+btn('結果カードを画像で保存','save()','gold')+'<h2>4人と読み解く、今回の選択</h2><p>数字は各6問の選択回数です。'+(ties?'同数の軸は半々です。相棒を選ぶときだけ、その軸の最初の回答を使いました。':'')+'</p>'+axis.map(([title,l,r,name,tip],i)=>'<small>0'+(i+1)+'　'+title+'</small><div class="line"><span>'+l+'　'+v[i]+'</span><span>'+(6-v[i])+'　'+r+'</span></div><div class="bar"><div style="width:'+v[i]*100/6+'%"></div></div><div class="guide"><img alt="" src="'+guide[i]+'"><div><b>'+name+'</b><br>'+tip+'</div></div>').join('')+(Object.keys(historyMap).length>1?'<h2>物語を比べる</h2><p>対話・具体的な情報・共通の基準・早く決める、の順で各6問中の回数を表示します。</p>'+Object.entries(historyMap).map(([k,z])=>'<div class="line">'+stories[k]+'<b>'+z.join(' ／ ')+'</b></div>').join('')+'<p>変わった選択はどれ？　物語や抽選された質問の違い、前の質問を覚えていたことも考えてみよう。</p>':'')+'<details><summary>16人の相棒はどう決まる？</summary>4つの軸で多く選んだ側を組み合わせると、2×2×2×2で16通り。同数ならその軸の最初の選択を使います。1問の違いで相棒が変わることもあります。設問と配役は教育用の試案で、信頼性・妥当性は未検証です。公式MBTIや医療診断には該当しません。</details>'+btn('別の物語で試す','menu()','gold')+btn('最後の回答を見直す','a.pop();quiz()','light')+btn('この端末の回答と結果を消す','historyMap={};a=[];menu()','light'))
 let c=document.querySelector('canvas'),g=c.getContext('2d'),bg=g.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#304f70');bg.addColorStop(1,'#10162d');g.fillStyle=bg;g.fillRect(0,0,1080,1350);g.textAlign='center'
 function label(t,y,size,col='#fff5da'){g.fillStyle=col;g.font='bold '+size+'px serif';g.fillText(t,540,y,990)}
 label('こころマップ　 /　'+stories[s],84,40);g.save();g.beginPath();g.roundRect(230,135,620,550,38);g.clip();g.drawImage(imgs[2],id%4*313.5+6,Math.floor(id/4)*313.5+6,301,268,230,135,620,550);g.restore()
