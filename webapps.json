@@ -1,5 +1,17 @@
 [
   {
+    "path": "kokoro-map.html",
+    "url": "kokoro-map.html",
+    "collection": "general",
+    "title": "こころマップ｜物語で学ぶ心理学",
+    "category": "デザイン・ツール",
+    "description": "ブラウザで体験するWebアプリ。",
+    "version": "",
+    "art": "orbit",
+    "updated": "",
+    "qrData": ""
+  },
+  {
     "path": "Future_12_Seconds_Adventure_v1.0.html",
     "url": "Future_12_Seconds_Adventure_v1.0.html",
     "collection": "general",
