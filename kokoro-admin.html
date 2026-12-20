@@ -7,7 +7,7 @@ summary{cursor:pointer;color:#ffe1a3}select{font:inherit;color:#fff;background:#
 <section id="panel" hidden><small>全期間　／　全バージョン</small><h2>物語ごとの利用回数</h2><div class="scroll"><table><thead><tr><th>物語</th><th>開始</th><th>完了</th></tr></thead><tbody id="totals"></tbody></table></div>
 <p>開始・完了はそれぞれのイベント件数です。同じ人の複数回の利用も含みます。</p><button id="refresh">集計を更新・明細をリセット</button>
 <h2>利用明細とCSV</h2><p>必要な件数だけ取得できます。表には最新20件を表示し、CSVには取得済みの全件を収録します。全件保存する場合は末尾まで追加取得してください。CSVの日時はUTCです。</p>
-<button id="latest">最新20件を取得</button><button id="next" disabled>次の20件を追加</button><button id="batch">最大500件を取得・追加</button><button id="csv" disabled>取得済みをCSV保存</button><p role="status" id="note"></p><div class="scroll"><table><thead><tr><th>日時（日本時間）</th><th>イベント</th><th>物語</th><th>版</th></tr></thead><tbody id="recent"></tbody></table></div></section>
+<button id="latest">最新20件を取得</button><button id="next" disabled>次の20件を追加</button><button id="batch">最大500件を取得・追加</button><button id="csv" disabled>利用履歴CSV（開始・完了）</button><p role="status" id="note"></p><div class="scroll"><table><thead><tr><th>日時（日本時間）</th><th>イベント</th><th>物語</th><th>版</th></tr></thead><tbody id="recent"></tbody></table></div></section>
 <section id="reports" hidden>
 <small>Ver.1.2～1.3.1　／　提供に同意した結果のみ</small>
 <h2>16人の相棒の分布</h2>
@@ -25,9 +25,9 @@ summary{cursor:pointer;color:#ffe1a3}select{font:inherit;color:#fff;background:#
 <label>性別<select id="genderFilter"></select></label>
 <p>絞り込み後の対象が5件未満の場合、内訳と集計CSVは表示しません。無回答は項目ごとに集計します。</p>
 <p id="sample"></p><button id="summaryCSV" disabled>絞り込み集計CSV</button>
-<h3>個票CSV ／ 教材改善用</h3><p>取得済み・絞り込み対象のうち、個票出力にも同意した結果のみ。1行は1回の提供です。対象5件以上で保存できます。少人数の特定や第三者への共有を避けてください。</p><button id="individual" disabled>個票CSV</button><div id="analysis"></div>
+<h3>個票CSV ／ 教材改善用</h3><p>11列で出力します。所要時間は物語開始から初回結果表示まで（中断を含む、10秒単位、上限3,600秒）。同点の軸数は、6問中3対3になった次元の数です。</p><p>取得済み・絞り込み対象のうち、個票出力にも同意した結果のみ。1行は1回の提供です。対象5件以上で保存できます。少人数の特定や第三者への共有を避けてください。</p><button id="individual" disabled>個票CSV</button><div id="analysis"></div>
 </div></details></section>
-<section id="studyPanel" hidden><h2>研究用 CSV ／ 二択24問</h2><p>受付番号を含む個票です。研究終了後に末尾まで取得し、承認された場所で保管してください。</p><button id="load13">最大100件を追加取得</button><button id="save13" disabled>取得済みをCSV保存</button></section></main><script>
+<section id="studyPanel" hidden><h2>研究用 CSV ／ 二択24問</h2><p>受付番号を含む個票です。研究終了後に末尾まで取得し、承認された場所で保管してください。</p><button id="load13">最大100件を追加取得</button><button id="save13" disabled>利用履歴CSV（開始・完了）</button></section></main><script>
 const study=new URLSearchParams(location.search).get('study')==='1'
 const protocol={enabled:false,project:'',notice:''}
 const live=study&&protocol.enabled===true&&protocol.project!==''&&protocol.project!=='kokoro-map'&&protocol.notice.trim().length>0
@@ -129,7 +129,7 @@ function eligible13(){
 $('individual').onclick=()=>{
  const data=eligible13()
  if(data.length<5||!confirm((lastDoc?'取得途中です。':'')+'同意済みの結果 '+data.length+' 件を保存します。個人の推測を避け、管理された場所に保存してください。'))return
- exportTable('kokoro-results.csv',[['年齢層','性別','ストーリー',...dimensions,'最終タイプ'],...data.map(r=>[ageLabels[r.age]||'',genderLabels[r.gender]||'',titles[r.story],...r.scores,r.type])])
+ exportTable('kokoro-results.csv',[['年齢層','性別','ストーリー',...dimensions,'最終タイプ','所要時間（秒）','同点の軸数','アプリの版'],...data.map(r=>[ageLabels[r.age]||'',genderLabels[r.gender]||'',titles[r.story],...r.scores,r.type,Number.isInteger(r.seconds)&&r.seconds>=0&&r.seconds<=3600?r.seconds:"",Number.isInteger(r.ties)&&r.ties>=0&&r.ties<=4?r.ties:"",r.version])])
 }
 function analyse(){
  const count=eligible13().length
