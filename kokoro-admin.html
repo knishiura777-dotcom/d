@@ -1,21 +1,47 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>こころマップ｜利用統計</title>
 <style>
 *{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#304666,#080f21) fixed;color:#fffbef;font:16px/1.8 system-ui;margin:0}main{max-width:900px;margin:6vh auto;padding:20px}h1{font-family:serif;margin:0}small,summary,strong{color:#ffda91}section,details{background:#101c36;border:1px solid #ffffff26;border-radius:20px;padding:20px;margin:18px 0}button,input{font:inherit;border:1px solid #ffffff40;border-radius:12px;background:#233353;color:inherit;padding:9px 14px;margin:5px 4px 5px 0;max-width:100%}button,summary{cursor:pointer}button:disabled{opacity:.5}#login,#csv{background:#ffdb92;color:#101c36}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px;border-bottom:1px solid #ffffff25}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;max-height:420px}p{overflow-wrap:anywhere}
-</style><main><small>KOKORO MAP　 /　 Ver.1.1</small><h1>こころマップ｜利用統計</h1>
+summary{cursor:pointer;color:#ffe1a3}select{font:inherit;color:#fff;background:#17294a;border:1px solid #71819e;padding:6px;border-radius:8px;display:block}label{display:inline-block;margin:6px} .stripe{display:grid;grid-template-columns:5em 1fr auto;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums;padding:5px 0}.stripe div{background:#334668;border-radius:8px;overflow:hidden}.stripe i{display:block;background:linear-gradient(90deg,#5ac9bf,#ffda91);height:10px}#reports details{margin:22px 0 0;padding:14px}#countTypes{background:#ffda91;color:#101c36}@media(max-width:480px){main{padding:9px}section{padding:12px}.stripe{font-size:12px;gap:4px}#reports details{padding:6px}}
+</style><main><small>KOKORO MAP　 /　 Ver.1.3.1</small><h1>こころマップ｜利用統計</h1>
 <section><p id="msg" role="status">接続を準備しています…</p><button id="login" disabled>Google でログイン</button><button id="retry" hidden>集計を再試行</button><button id="logout" hidden>ログアウト</button></section>
 <section id="panel" hidden><small>全期間　／　全バージョン</small><h2>物語ごとの利用回数</h2><div class="scroll"><table><thead><tr><th>物語</th><th>開始</th><th>完了</th></tr></thead><tbody id="totals"></tbody></table></div>
 <p>開始・完了はそれぞれのイベント件数です。同じ人の複数回の利用も含みます。</p><button id="refresh">集計を更新・明細をリセット</button>
 <h2>利用明細とCSV</h2><p>必要な件数だけ取得できます。表には最新20件を表示し、CSVには取得済みの全件を収録します。全件保存する場合は末尾まで追加取得してください。CSVの日時はUTCです。</p>
 <button id="latest">最新20件を取得</button><button id="next" disabled>次の20件を追加</button><button id="batch">最大500件を取得・追加</button><button id="csv" disabled>取得済みをCSV保存</button><p role="status" id="note"></p><div class="scroll"><table><thead><tr><th>日時（日本時間）</th><th>イベント</th><th>物語</th><th>版</th></tr></thead><tbody id="recent"></tbody></table></div></section>
-</main><script>
+<section id="reports" hidden>
+<small>Ver.1.2～1.3.1　／　提供に同意した結果のみ</small>
+<h2>16人の相棒の分布</h2>
+<p>1回の提供を1件として集計します。同じ人の再参加を含みます。未提供の結果は含みません。</p>
+<button id="countTypes">全件の分布を集計</button><button id="exportTypes" disabled>分布CSV</button>
+<p id="typeStatus" role="status">ボタンを押したときだけ、16タイプの件数を取得します。</p>
+<div id="typeBars"></div>
+<details><summary>物語・年齢層・性別と4次元の傾向を調べる</summary>
+<p>同意済みの結果を100件ずつ読み取ります。取得順はランダムな文書ID順です。取得途中の値は全体を代表するとは限りません。新規の提供を反映するには再取得してください。</p>
+<button id="moreData">100件まで取得</button><button id="resetData">分析データをクリア</button>
+<p id="dataStatus" role="status"></p>
+<div id="filters" hidden>
+<label>物語<select id="storyFilter"></select></label>
+<label>年齢層<select id="ageFilter"></select></label>
+<label>性別<select id="genderFilter"></select></label>
+<p>絞り込み後の対象が5件未満の場合、内訳と集計CSVは表示しません。無回答は項目ごとに集計します。</p>
+<p id="sample"></p><button id="summaryCSV" disabled>絞り込み集計CSV</button>
+<h3>個票CSV ／ 教材改善用</h3><p>取得済み・絞り込み対象のうち、個票出力にも同意した結果のみ。1行は1回の提供です。対象5件以上で保存できます。少人数の特定や第三者への共有を避けてください。</p><button id="individual" disabled>個票CSV</button><div id="analysis"></div>
+</div></details></section>
+<section id="studyPanel" hidden><h2>研究用 CSV ／ 二択24問</h2><p>受付番号を含む個票です。研究終了後に末尾まで取得し、承認された場所で保管してください。</p><button id="load13">最大100件を追加取得</button><button id="save13" disabled>取得済みをCSV保存</button></section></main><script>
+const study=new URLSearchParams(location.search).get('study')==='1'
+const protocol={enabled:false,project:'',notice:''}
+const live=study&&protocol.enabled===true&&protocol.project!==''&&protocol.project!=='kokoro-map'&&protocol.notice.trim().length>0
+const meta={version:'1.3',form:'F24a',format:'binary',scoring:'S1',story:'school',consent:'C1',agreed:true}
+const Q=i=>'Q'+String(i+1).padStart(3,'0')
 async function connect(){
+ if(study&&!live)throw Error('研究通信停止中')
  if(location.origin!=='https://knishiura777-dotcom.github.io')throw Error('公開先を確認してください')
- const response=await fetch('./public-config.json',{cache:'no-store',redirect:'error'})
+ const response=await fetch(study?'./study-config.json':'./public-config.json',{cache:'no-store',redirect:'error'})
  const {siteKey,...config}=await response.json()
- if(!siteKey||siteKey.startsWith('RECAPTCHA_')||!config.apiKey?.startsWith('AIza')||config.appId!=='1:370396285938:web:4cbfee75a3cc7a27cdb96b')throw Error('接続設定が必要です')
- if(config.projectId!=='kokoro-map'||!config.apiKey||!config.appId)throw Error('公開設定を確認してください')
+ if(!siteKey||siteKey.startsWith('RECAPTCHA_')||!config.apiKey?.startsWith('AIza')||(study?!config.appId:config.appId!=='1:370396285938:web:4cbfee75a3cc7a27cdb96b'))throw Error('接続設定が必要です')
+ if(config.projectId!==(study?protocol.project:'kokoro-map')||!config.apiKey||!config.appId)throw Error('公開設定を確認してください')
  const [F,A,D]=await Promise.all(['app','auth','firestore'].map(x=>import('https://www.gstatic.com/firebasejs/10.14.1/firebase-'+x+'.js')))
- const instance=F.initializeApp({...config,authDomain:'kokoro-map.firebaseapp.com'},'admin')
+ const instance=F.initializeApp({...config,authDomain:config.projectId+'.firebaseapp.com'},'admin')
  const C=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js')
  const check=C.initializeAppCheck(instance,{provider:new C.ReCaptchaEnterpriseProvider(siteKey),isTokenAutoRefreshEnabled:true})
  await C.getToken(check,false)
@@ -28,7 +54,106 @@ function download(name,data,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 const titles={school:'放課後の学園祭',island:'無人島の夏',stars:'星空の観測会'}
-function clearRows(){rows=[];$('panel').hidden=true;$('totals').replaceChildren();$('recent').replaceChildren();$('note').textContent='';cursor=null;busy(false);$('next').disabled=true;$('csv').disabled=true}
+const ageLabels={u15:'15歳未満',a15:'15～17歳',a18:'18～19歳',a20:'20～22歳',a23:'23～29歳',a30:'30代',a40:'40代',a50:'50代',a60:'60歳以上'}
+const genderLabels={female:'女性',male:'男性',other:'その他'}
+const optionsFor=labels=>Object.entries(labels).map(([key,t])=>'<option value="'+key+'">'+t+'</option>').join('')
+const types='FINN MIMOSA LUMINA NOA LEO RIN LIRA SOL TOMA IRIS KAI NICO MIO SERA REN YURA'.split(' ')
+const dimensions=['思考の形成（対話）','情報の表象（具体的な情報）','判断基準の適用（共通の基準）','行動の調整（早く決める）']
+let reportsData=[],lastDoc=null,distEpoch=0,loadEpoch=0,breakdown=[],full=[]
+for(const [k,labels] of [['story',titles],['age',ageLabels],['gender',genderLabels]]){
+ $(k+'Filter').innerHTML='<option value="">すべて</option>'+optionsFor(labels)+(k==='story'?'':'<option value="none">無回答</option>')
+ $(k+'Filter').onchange=analyse
+}
+function resetData(){
+ loadEpoch++;reportsData=[];$('individual').disabled=true;lastDoc=null;breakdown=[]
+ $('dataStatus').textContent='';$('analysis').replaceChildren();$('filters').hidden=true
+ $('moreData').disabled=false;$('moreData').textContent='100件まで取得'
+ for(const k of ['story','age','gender'])$(k+'Filter').value=''
+}
+function resetReports(){
+ distEpoch++;resetData();full=[];$('reports').hidden=true;$('typeBars').replaceChildren()
+ $('countTypes').disabled=false;$('exportTypes').disabled=true;$('typeStatus').textContent='集計時に16タイプの件数を取得します。'
+}
+function pct(n,total){return total?(100*n/total).toFixed(1)+'%':'—'}
+function chart(counts){
+ const total=counts.reduce((a,b)=>a+b,0)
+ return types.map((t,i)=>'<div class="stripe"><b>'+t+'</b><div><i style="width:'+(total?counts[i]*100/total:0)+'%"></i></div><span>'+counts[i]+' 件　'+pct(counts[i],total)+'</span></div>').join('')
+}
+function typeRows(counts){
+ const n=counts.reduce((a,b)=>a+b,0)
+ return [['タイプ','件数','割合'],...types.map((t,i)=>[t,counts[i],pct(counts[i],n)])]
+}
+function exportTable(name,lines){
+ download(name,'\ufeff'+lines.map(line=>line.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+$('countTypes').onclick=async()=>{
+ const {db,D}=client,n=distEpoch
+ $('countTypes').disabled=true;$('exportTypes').disabled=true;$('typeBars').replaceChildren()
+ $('typeStatus').textContent='集計中…'
+ try{
+ const ref=D.collection(db,'resultReports')
+ const counts=await Promise.all(types.map(async t=>(await D.getCountFromServer(D.query(ref,D.where('type','==',t)))).data().count))
+ if(n!==distEpoch)return
+ const total=counts.reduce((a,b)=>a+b,0)
+ full=typeRows(counts);$('exportTypes').disabled=!total
+ $('typeStatus').textContent='全物語の提供結果　'+total+' 件　／　'+new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間）'
+ $('typeBars').innerHTML=chart(counts)
+ }catch(e){if(n===distEpoch)$('typeStatus').textContent='分布を取得できません。Ver.1.3のルールと接続を確認してください。 '+(e.code||'')}
+ finally{if(n===distEpoch)$('countTypes').disabled=false}
+}
+$('exportTypes').onclick=()=>exportTable('kokoro-types.csv',full)
+$('summaryCSV').onclick=()=>exportTable('kokoro-analysis.csv',breakdown)
+$('resetData').onclick=resetData
+$('moreData').onclick=async()=>{
+ const {D,db}=client,n=loadEpoch,b=$('moreData')
+ b.disabled=true
+ try{
+ const terms=[D.orderBy(D.documentId())];if(lastDoc)terms.push(D.startAfter(lastDoc))
+ const snap=await D.getDocsFromServer(D.query(D.collection(db,'resultReports'),...terms,D.limit(100)))
+ if(n!==loadEpoch)return
+ reportsData.push(...snap.docs.map(doc=>doc.data()))
+ const more=snap.docs.length===100
+ lastDoc=more?snap.docs[snap.docs.length-1]:null
+ b.disabled=!more;b.textContent=more?'次の100件を取得':'末尾まで取得済み'
+ $('dataStatus').textContent='取得済み '+reportsData.length+'件　'+(more?'一部のみの可能性があります。':'末尾まで取得しました。')
+ $('filters').hidden=false;analyse()
+ }catch(e){if(n===loadEpoch){b.disabled=false;$('dataStatus').textContent='取得失敗。ルールと接続を確認してください。 '+(e.code||'')}}
+}
+function eligible13(){
+ const known=(obj,x)=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(obj,x)
+ return reportsData.filter(r=>r.version==='1.3.1'&&r.consent===true&&r.csvConsent===true
+ &&known(titles,r.story)&&types.includes(r.type)&&(!('age' in r)||known(ageLabels,r.age))&&(!('gender' in r)||known(genderLabels,r.gender))
+ &&Array.isArray(r.scores)&&r.scores.length===4&&r.scores.every(x=>Number.isInteger(x)&&x>=0&&x<=6)
+ &&['story','age','gender'].every(k=>!$(k+'Filter').value||$(k+'Filter').value===(r[k]||'none')))
+}
+$('individual').onclick=()=>{
+ const data=eligible13()
+ if(data.length<5||!confirm((lastDoc?'取得途中です。':'')+'同意済みの結果 '+data.length+' 件を保存します。個人の推測を避け、管理された場所に保存してください。'))return
+ exportTable('kokoro-results.csv',[['年齢層','性別','ストーリー',...dimensions,'最終タイプ'],...data.map(r=>[ageLabels[r.age]||'',genderLabels[r.gender]||'',titles[r.story],...r.scores,r.type])])
+}
+function analyse(){
+ const count=eligible13().length
+ $('individual').disabled=count<5
+ $('individual').textContent=count<5?'個票CSV（同意分5件未満）':'個票CSV（'+count+'件）'
+
+ const keys=['story','age','gender']
+ const subset=reportsData.filter(r=>keys.every(k=>!$(k+'Filter').value||$(k+'Filter').value===(r[k]||'none')))
+ const n=subset.length
+ $('sample').textContent='取得済みのうち対象 '+n+' 件'+(lastDoc?'（取得途中）':'')
+ $('analysis').replaceChildren();breakdown=[];$('summaryCSV').disabled=n<5
+ if(n<5)return
+ const counts=types.map(t=>subset.filter(r=>r.type===t).length)
+ const ties=subset.filter(r=>r.ties>0).length
+ const seconds=subset.map(r=>r.seconds).sort((a,b)=>a-b)
+ const median=(seconds[Math.floor(n/2)]+seconds[Math.floor((n-1)/2)])/2
+ const mean=dimensions.map((d,i)=>(subset.reduce((a,b)=>a+b.scores[i],0)/n).toFixed(2))
+ const emptyAge=subset.filter(r=>!r.age).length,emptyGender=subset.filter(r=>!r.gender).length
+ const perTie=dimensions.map((d,i)=>subset.filter(r=>r.scores[i]===3).length)
+ const context=keys.map(k=>$(k+'Filter').selectedOptions[0].textContent)
+ breakdown=[['物語','年齢層','性別','対象件数','取得状態'],[...context,n,lastDoc?'取得途中':'末尾まで取得'],['同点あり',ties],['所要時間中央値（秒）',median],['年齢無回答',emptyAge],['性別無回答',emptyGender],['次元','平均（6点中）','同点件数'],...dimensions.map((d,i)=>[d,mean[i],perTie[i]]),...typeRows(counts)]
+ $('analysis').innerHTML='<h3>絞り込み後の集計</h3><p>同点の軸がある結果　'+ties+' 件（'+pct(ties,n)+'）<br>所要時間の中央値　'+median+' 秒（10秒単位で記録・上限60分）<br>年齢層の無回答　'+emptyAge+' 件　／　性別の無回答　'+emptyGender+' 件</p><h3>各軸の平均と同点件数</h3><p>括弧内の側を選んだ回数の平均です。各軸6問中3回で同点です。</p>'+dimensions.map((d,i)=>'<p>'+d+'<br><strong>'+mean[i]+' ／ 6</strong>　同点 '+perTie[i]+' 件</p>').join('')+'<h3>対象内のタイプ分布</h3>'+chart(counts)
+}
+function clearRows(){sample=[];after13=null;$('studyPanel').hidden=true;resetReports();rows=[];$('panel').hidden=true;$('totals').replaceChildren();$('recent').replaceChildren();$('note').textContent='';cursor=null;busy(false);$('next').disabled=true;$('csv').disabled=true}
 let cursor=null
 function busy(v){for(const id of ['refresh','latest','next','csv','batch'])$(id).disabled=v}
 function row(id,values){const tr=$(id).insertRow();for(const v of values)tr.insertCell().textContent=v}
@@ -45,7 +170,7 @@ async function read(){
  if(n!==epoch)return
  Object.values(titles).forEach((v,i)=>row('totals',[v,counts[i*2],counts[i*2+1]]))
  row('totals',['合計',counts[0]+counts[2]+counts[4],counts[1]+counts[3]+counts[5]])
- $('panel').hidden=false;say('管理者　'+u.email+'　／　集計時刻 '+new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間）')
+ $('reports').hidden=false;$('panel').hidden=false;say('管理者　'+u.email+'　／　集計時刻 '+new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間）')
  }catch(e){if(n===epoch){say('集計できません。管理者UID・権限・接続をご確認ください。 '+(e.code||e.message));$('retry').hidden=false}}
 }
 $('retry').onclick=()=>{$('retry').hidden=true;read()}
@@ -64,7 +189,7 @@ async function details(size,append){
  rows.push([String(e),String(s),String(v),t])
  if(rows.length<=20)row('recent',[t?new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'—',e==='start'?'開始':e==='complete'?'完了':e,titles[s]||s,v])
  }
- cursor=snap.docs.length===size?snap.docs.at(-1):null
+ cursor=snap.docs.length===size?snap.docs[snap.docs.length-1]:null
  $('note').textContent='取得済み '+rows.length+' 件。'+(cursor?'続きは追加取得できます。':'末尾まで取得しました。')
  }catch(e){if(n===epoch)$('note').textContent='取得できませんでした。 '+(e.code||'通信をご確認ください。')}
  finally{if(n===epoch){busy(false);$('next').disabled=!cursor;$('csv').disabled=!rows.length;$('latest').disabled=rows.length>0;$('batch').disabled=rows.length>0&&!cursor}}
@@ -80,8 +205,40 @@ $('refresh').onclick=read
 $('logout').onclick=async()=>{epoch++;clearRows();$('retry').hidden=true;await client.A.signOut(client.auth);location.reload()}
 $('login').onclick=async()=>{
  const {A,auth}=client;$('login').disabled=true
- try{await A.signInWithPopup(auth,new A.GoogleAuthProvider());$('login').hidden=true;$('logout').hidden=false;await read()}
+ try{await A.signInWithPopup(auth,new A.GoogleAuthProvider());$('login').hidden=true;$('logout').hidden=false;await (study?studyAdmin():read())}
  catch(e){say('ログインできません。公開先の承認済みドメインとポップアップ設定を確認してください。 '+e.code);$('login').disabled=false}
 }
-connect().then(c=>{client=c;$('login').disabled=false;say('管理者の Google アカウントでログインしてください。')}).catch(e=>{say('Firebase に接続できません。通信環境と公開設定をご確認ください。')})
+let sample=[],after13=null
+const seq13=Array.from({length:24},(_,i)=>i)
+function csv13(){
+ const header=['record',...Object.keys(meta),'age','gender',...seq13.map(Q),...seq13.map(i=>Q(i)+'_flip'),...seq13.map(i=>Q(i)+'_side'),'D1','D2','D3','D4']
+ return [header,...sample.map(([id,d])=>{
+ const a=[...d.answers].map(Number),f=[...d.flip].map(Number)
+ return [id,...Object.keys(meta).map(k=>d[k]),d.age||'',d.gender||'',...a,...f,...a.map((x,i)=>x^f[i]),...[0,1,2,3].map(j=>a.filter((x,i)=>i%4===j&&!x).length)]
+ })].map(row=>row.join(',')).join('\r\n')
+}
+async function studyAdmin(){
+ const {auth,D,db}=client,n=++epoch
+ try{
+ if(!(await D.getDocFromServer(D.doc(db,'admins',auth.currentUser.uid))).exists())throw Error()
+ if(n!==epoch)return
+ say('研究管理者 ／ F24a　取得済み 0件')
+ $('studyPanel').hidden=false
+ }catch(e){say('研究用の管理者登録と接続をご確認ください。')}
+}
+$('load13').onclick=async()=>{
+ const {D,db}=client,n=epoch
+ $('load13').disabled=true
+ try{
+ const page=await D.getDocsFromServer(D.query(D.collection(db,'studyResponses'),D.orderBy(D.documentId()),...(after13?[D.startAfter(after13)]:[]),D.limit(100)))
+ if(n!==epoch)return
+ const batch=page.docs.map(t=>[t.id,t.data()])
+ for(const [id,d] of batch)if(!/^R[a-f0-9]{32}$/.test(id)||!Object.keys(meta).every(k=>d[k]===meta[k])||![d.answers,d.flip].every(x=>typeof x==='string'&&/^[01]{24}$/.test(x))||!['', 'a18','a20','a23','a30','a40','a50','a60'].includes(d.age??'')||!['','male','female','other'].includes(d.gender??''))throw Error()
+ sample.push(...batch);after13=page.docs[page.docs.length-1];$('load13').disabled=batch.length<100;$('save13').disabled=!sample.length
+ say('取得済み '+sample.length+' 件　'+(batch.length<100?'末尾まで取得しました':'続きの有無は追加取得で確認'))
+ }catch(e){say('取得エラー。権限・通信・データ形式を確認してください。');$('load13').disabled=false}
+}
+$('save13').onclick=()=>{if(sample.length)download('kokoro-F24a.csv','\ufeff'+csv13(),'text/csv;charset=utf-8')}
+if(study)document.querySelector('h1').textContent='こころマップ｜研究管理'
+if(study&&!live){$('login').hidden=true;say('研究データの通信は停止中です。')}else connect().then(c=>{client=c;$('login').disabled=false;say('管理者の Google アカウントでログインしてください。')}).catch(e=>{say('Firebase に接続できません。通信環境と公開設定をご確認ください。')})
 </script></html>
