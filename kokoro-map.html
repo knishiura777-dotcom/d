@@ -178,29 +178,25 @@ function session(){
 }
 function contribution(){
  if(run.state!=='open')return '<div id="offer" role="status">'+run.message+'</div>'
- return `<aside id="offer"><small>教材づくりへのご協力　／　任意</small>
- <h2>今回の結果を提供しますか？</h2>
- <p>教材の改善のため、管理者が相棒の分布や選択の偏りを調べます。提供するのは物語、版、相棒、4つの得点、同点の軸数、所要時間（10秒単位・最大60分）と、選んだ年齢層・性別です。</p>
- <p>個々の回答、氏名、メール、UID、正確な日時は結果の項目に含めません。結果は管理者が閲覧でき、少人数では組み合わせから本人が推測される可能性があります。送信後に本人の記録を特定して取り消すことは困難です。</p>
- <p>提供しなくても、カードの保存や別の物語を楽しめます。年齢層と性別は片方だけでも、どちらも空欄でも構いません。</p>
+ return `<aside id="offer"><small>ご協力は任意です</small>
+ <h2>教材づくりにご協力ください</h2>
+ <p>結果の分布や選択の偏りを調べ、教材の改善に役立てます。個人を特定する目的では使いません。</p>
+ <p>管理者は、物語・4つの得点・相棒・回答した年齢層と性別を、1回分ずつCSVに保存できます。各問の回答は送りません。</p>
+ <details><summary>保存する情報と注意点</summary><p>結果にはアプリの版、同点の軸数、所要時間（10秒単位、最大60分）、同意の記録も含みます。氏名やメールアドレスは含めません。少人数では情報の組み合わせから本人が推測される場合があります。送信後に該当する記録を探して取り消すことは困難です。</p><p>開始・完了、物語、版、日時は結果の提供にかかわらず利用統計に記録します。</p></details>
  <label>年齢層（任意）<select id="age"><option value="">回答しない</option>${optionsFor(ageLabels)}</select></label>
  <label>性別（任意）<select id="gender"><option value="">回答しない</option>${optionsFor(genderLabels)}</select></label>
- <label class="agree"><input type="checkbox" id="agree" onchange="document.getElementById('provide').disabled=!this.checked">上記の目的で、今回の結果を保存することに同意します。</label>
- <label class="agree"><input type="checkbox" id="allowCSV">【任意】教材改善のため、管理者が今回の結果を1回分ずつCSVに保存することにも同意します。</label>
- <p>CSVには年齢層・性別（回答した場合）、物語、4つの得点、相棒が入ります。組み合わせから本人が推測される場合があります。この欄を選ばなくても集計に協力できます。</p>
- <button id="provide" disabled onclick="provide()">同意して結果を送信する</button>
- <button onclick="decline()">今回は提供しない</button></aside>`
+ <p>送信せずに、そのまま下へ進めます。</p>
+ <button class="gold" id="provide" onclick="provide()">同意して結果を送信する</button></aside>`
 }
 function stateOf(r,state,message){
  r.state=state;r.message=message
  const el=document.getElementById('offer')
  if(r===run&&el){el.setAttribute('role','status');el.textContent=message}
 }
-function decline(){if(run.state==='open')stateOf(run,'skip','今回は結果を送信しません。')}
 async function provide(){
  const r=run
- if(r.state!=='open'||!document.getElementById('agree')?.checked)return
- const data={...r.summary,consent:true,csvConsent:document.getElementById('allowCSV').checked===true}
+ if(study||!r||r.state!=='open'||!r.summary||!document.getElementById('provide'))return
+ const data={...r.summary,consent:true,csvConsent:true}
  for(const key of ['age','gender']){
  const val=document.getElementById(key).value
  if(val)data[key]=val
@@ -260,7 +256,7 @@ async function submit13(){
 }
 function begin(){if(study){if(!document.getElementById('join13').checked)return;run={join:true,state:'open',start:performance.now()};deck=studyDeck();a=[];finished=false;quiz();return}run={state:"open",start:performance.now()};deck=draw();a=[];finished=false;record('start',s);quiz()}
 function intro(i){s=i;render('<div class="cover"><img alt="" src="'+art[i]+'">'+(i?'<span class="brand">こころマップ</span>':'')+'<div><small>Ver.1.3.1　／　STORY 0'+(i+1)+'　―</small><h1>'+stories[i]+'</h1><p>「'+quotes[i]+'」</p>'+btn('物語を始める','begin()','gold')+btn('物語を選び直す','menu()','light')+'<div class="notice">開始・完了、物語、版、日時を利用統計に記録します。<br>結果の提供は任意です。個々の回答は送信しません。</div></div></div>')}
-function menu(){box('<small>KOKORO MAP　/　Ver.1.3.1</small><h1>今日は、どの物語へ？</h1><p>全24問・約5分。今の自分に近い選択を重ねて、16人の中から相棒を見つけよう。</p>'+stories.map((x,i)=>btn('<img class="thumb" src="'+art[i]+'"><span><small>STORY 0'+(i+1)+(historyMap[i]?'　読了':'')+'</small><br>'+x+'</span>','intro('+i+')','story')).join('')+'<p>遊びながら心理テストの仕組みを学ぶ教材です。個々の回答は送信しません。結果は同意した場合のみ提供され、再読み込みで端末の表示は消えます。利用統計には開始・完了、物語、版、日時のみを記録します。</p><details><summary>更新履歴・利用統計</summary>Ver.1.3.1　結果の個票CSVへの提供を任意で選べるようにしました。<br>Ver.1.3　二択・固定24問の研究版を分離。一般版は抽選を継続。<br>Ver.1.2　無人島と星空のイラストを更新。任意の結果提供と分布集計を追加。<br>Ver.1.1　96問から共通8問と抽選16問を出題。問題順と選択肢の位置を調整し、利用統計を追加。<br>Ver.1.0　3つの物語と16人の相棒、結果カードを収録。<br>直近の統計通信　'+stats+'</details>')}
+function menu(){box('<small>KOKORO MAP　/　Ver.1.3.1</small><h1>今日は、どの物語へ？</h1><p>全24問・約5分。今の自分に近い選択を重ねて、16人の中から相棒を見つけよう。</p>'+stories.map((x,i)=>btn('<img class="thumb" src="'+art[i]+'"><span><small>STORY 0'+(i+1)+(historyMap[i]?'　読了':'')+'</small><br>'+x+'</span>','intro('+i+')','story')).join('')+'<p>遊びながら心理テストの仕組みを学ぶ教材です。個々の回答は送信しません。結果は同意した場合のみ提供され、再読み込みで端末の表示は消えます。利用統計には開始・完了、物語、版、日時のみを記録します。</p><details><summary>更新履歴・利用統計</summary>Ver.1.3.1　一般版の結果提供と個票CSV保存への同意を1つのボタンにまとめました。<br>Ver.1.3　二択・固定24問の研究版を分離。一般版は抽選を継続。<br>Ver.1.2　無人島と星空のイラストを更新。任意の結果提供と分布集計を追加。<br>Ver.1.1　96問から共通8問と抽選16問を出題。問題順と選択肢の位置を調整し、利用統計を追加。<br>Ver.1.0　3つの物語と16人の相棒、結果カードを収録。<br>直近の統計通信　'+stats+'</details>')}
 function quiz(){let n=a.length;if(n===24)return result()
 let j=n>>2,{r,flip}=deck[n]
 box('<div class="line"><small>'+stories[s]+'</small><span>'+(n+1)+' / 24</span></div><progress max="24" value="'+(n+1)+'"></progress><img class="scene" alt="" src="'+art[s]+'"><p>'+plot[s][j]+'</p><h2>'+r[0]+'</h2>'+[0,1].map(v=>btn('<b>'+'AB'[v]+'</b>'+r[1+(v^flip)],'a.push('+(v^flip)+');quiz()','choice')).join('')+btn('← 戻る',n?'a.pop();quiz()':study?'studyStart()':'intro(s)','light')+(study?btn('中止して消去','stop13()','light'):'')+'<small>正解はありません。今の場面で近い方を選んでください。</small>')}
